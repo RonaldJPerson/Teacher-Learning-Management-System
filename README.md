@@ -32,9 +32,9 @@ Run `bin\Debug\Assignemt 4.3.exe` and choose **Open demo**.
   descending GPA without reordering the screen. Existing files are replaced only
   after the new file has been written.
 - **Load** opens a previously saved XML file. It validates the complete file
-  before replacing the current list; loading over a nonempty list requires
-  confirmation. There is no automatic save. Save changes before loading or
-  exiting.
+  before replacing the current list; loading over a nonempty list or unsaved
+  changes requires confirmation. There is no automatic save. Save changes
+  before loading or exiting.
 
 The `exports/` directory is ignored by Git if you choose to save demo files there.
 

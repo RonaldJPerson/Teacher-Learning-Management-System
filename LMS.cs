@@ -12,6 +12,7 @@ namespace Assignemt_4._3
     public partial class LMS : Form
     {
         private List<Student> students = new List<Student>();
+        private bool hasUnsavedChanges;
 
         public LMS()
         {
@@ -30,6 +31,7 @@ namespace Assignemt_4._3
                 if (students.Any(student => student.ID == newStudent.ID))
                     throw new ArgumentException("Student IDs must be unique.");
                 students.Add(newStudent);
+                hasUnsavedChanges = true;
                 txtStudID.Clear();
                 txtStudName.Clear();
                 txtGPA.Clear();
@@ -62,6 +64,7 @@ namespace Assignemt_4._3
                 MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 students.Remove(selected);
+                hasUnsavedChanges = true;
                 RefreshData();
             }
         }
@@ -80,6 +83,7 @@ namespace Assignemt_4._3
                 try
                 {
                     StudentRecords.Save(dialog.FileName, students);
+                    hasUnsavedChanges = false;
                     MessageBox.Show("Records saved.");
                 }
                 catch (Exception ex) when (IsFileError(ex))
@@ -95,7 +99,7 @@ namespace Assignemt_4._3
             {
                 if (dialog.ShowDialog(this) != DialogResult.OK)
                     return;
-                if (students.Count > 0 && MessageBox.Show("Replace the current records? Unsaved changes will be lost.",
+                if ((students.Count > 0 || hasUnsavedChanges) && MessageBox.Show("Replace the current records? Unsaved changes will be lost.",
                     "Confirm load", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                     MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                     return;
@@ -103,6 +107,7 @@ namespace Assignemt_4._3
                 {
                     var loaded = StudentRecords.Load(dialog.FileName);
                     students = loaded;
+                    hasUnsavedChanges = false;
                     RefreshData();
                 }
                 catch (Exception ex) when (IsFileError(ex))
