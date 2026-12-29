@@ -38,6 +38,7 @@
             this.btnAddStudent = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnPrint = new System.Windows.Forms.Button();
+            this.btnLoad = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewLMS)).BeginInit();
@@ -46,6 +47,11 @@
             // dataGridViewLMS
             // 
             this.dataGridViewLMS.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridViewLMS.AllowUserToAddRows = false;
+            this.dataGridViewLMS.AllowUserToDeleteRows = false;
+            this.dataGridViewLMS.MultiSelect = false;
+            this.dataGridViewLMS.ReadOnly = true;
+            this.dataGridViewLMS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridViewLMS.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridViewLMS.Location = new System.Drawing.Point(59, 59);
             this.dataGridViewLMS.Name = "dataGridViewLMS";
@@ -134,13 +140,23 @@
             this.btnPrint.Text = "Save";
             this.btnPrint.UseVisualStyleBackColor = true;
             this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
+            //
+            // btnLoad
+            //
+            this.btnLoad.Location = new System.Drawing.Point(480, 333);
+            this.btnLoad.Name = "btnLoad";
+            this.btnLoad.Size = new System.Drawing.Size(138, 36);
+            this.btnLoad.TabIndex = 10;
+            this.btnLoad.Text = "Load";
+            this.btnLoad.UseVisualStyleBackColor = true;
+            this.btnLoad.Click += new System.EventHandler(this.btnLoad_Click);
             // 
             // btnExit
             // 
-            this.btnExit.Location = new System.Drawing.Point(480, 333);
+            this.btnExit.Location = new System.Drawing.Point(480, 385);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(138, 33);
-            this.btnExit.TabIndex = 10;
+            this.btnExit.TabIndex = 11;
             this.btnExit.Text = "Exit";
             this.btnExit.UseVisualStyleBackColor = true;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
@@ -162,9 +178,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(731, 408);
+            this.ClientSize = new System.Drawing.Size(731, 432);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btnExit);
+            this.Controls.Add(this.btnLoad);
             this.Controls.Add(this.btnPrint);
             this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.btnAddStudent);
@@ -200,6 +217,7 @@
         private System.Windows.Forms.Button btnAddStudent;
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnPrint;
+        private System.Windows.Forms.Button btnLoad;
         private System.Windows.Forms.Button btnExit;
         private System.Windows.Forms.Label label1;
     }
